@@ -34,10 +34,11 @@ def test_linear_commodity_legs_have_zero_cash_gamma(setup):
     assert len(rows) and np.allclose(rows.d2, 0.0, atol=1e-6 * rows.d1.abs().max())
 
 
-def test_every_desk_has_sensitivities(setup):
+def test_every_trade_is_sensitive_to_its_own_asset_class(setup):
     _, book, _, sens = setup
-    classes = set(sens.asset_class)
-    assert {"CMDTY", "EQ", "FX", "IR", "CS"} <= classes
+    hit = sens[sens.d1 != 0].groupby("trade_id").asset_class.agg(set)
+    for t in book:
+        assert t.asset_class in hit[t.trade_id], t.trade_id
 
 
 def test_taylor_matches_full_reval_for_small_moves(setup):

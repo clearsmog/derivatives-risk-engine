@@ -152,7 +152,12 @@ def test_equity_correlations():
 
 
 def test_fx_cross_currency_gamma():
-    assert RC["FX"].gamma("EUR", "JPY") == 0.60
+    # Long EUR against short JPY, 15% risk weight each, offsetting at gamma 60%.
+    w = 0.15 * 100
+    for sc, gamma in [("medium", 0.60), ("high", 0.75), ("low", 0.45)]:
+        assert delta_charge(
+            "FX", [("EUR", 0.0, 100.0), ("JPY", 0.0, -100.0)], sc
+        ) == pytest.approx(np.sqrt(2 * w * w * (1 - gamma)))
 
 
 def test_vega_risk_weights():
