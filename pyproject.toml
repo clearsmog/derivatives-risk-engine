@@ -8,10 +8,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "numpy>=2.5.3",
-    "pandas>=3.0.6",
-    "scipy>=1.18.1",
-    "tabulate>=0.10.0",
+    "numpy>=2.1.0",
+    "pandas>=2.2.3",
+    "scipy>=1.14.1",
+    "tabulate>=0.9.0",
 ]
 
 [project.optional-dependencies]
@@ -20,13 +20,13 @@ cube = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.9.10,<0.10.0"]
+requires = ["uv_build>=0.9.10,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
+    "pytest>=8.0.0",
 ]
 docs = [
-    "matplotlib>=3.11.2",
+    "matplotlib>=3.9.2",
 ]
