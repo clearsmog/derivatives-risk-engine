@@ -30,7 +30,7 @@ class RiskRun:
     explain: dict[str, pd.DataFrame]  # risk model -> P&L explain on the test path
     frtb_book: frtb.SbmResult
     frtb_desks: dict[str, frtb.SbmResult]
-    frtb_book_hubs_distinct: frtb.SbmResult  # TTF and JKM as distinct commodities
+    frtb_book_hubs_same: frtb.SbmResult  # sensitivity: TTF and JKM as one commodity
 
 
 def run(
@@ -81,7 +81,7 @@ def run(
         explain=explain,
         frtb_book=frtb.run_sbm(trades, mkt, sens),
         frtb_desks=frtb_desks,
-        frtb_book_hubs_distinct=frtb.run_sbm(trades, mkt, sens, gas_hubs_distinct=True),
+        frtb_book_hubs_same=frtb.run_sbm(trades, mkt, sens, gas_hubs_distinct=False),
     )
 
 
@@ -151,12 +151,23 @@ def summary_tables(r: RiskRun) -> dict[str, pd.DataFrame]:
     frtb_desk["binding"] = [res.binding_scenario for res in r.frtb_desks.values()]
     for label, res in (
         ("FIRM", r.frtb_book),
-        ("FIRM, TTF/JKM distinct", r.frtb_book_hubs_distinct),
+        ("FIRM, TTF/JKM as one commodity", r.frtb_book_hubs_same),
     ):
         frtb_desk.loc[label] = [
             *res.by_scenario.loc[res.binding_scenario],
             res.binding_scenario,
         ]
+
+    # Net delta sensitivity per FRTB name, before and after the risk weight.
+    weighted = (
+        frtb.delta_weighted_sensitivities(r.sens)
+        .groupby(["risk_class", "bucket", "name"])[
+            ["sensitivity", "weighted_sensitivity"]
+        ]
+        .sum()
+    )
+    weighted.index = [" / ".join(str(x) for x in i) for i in weighted.index]
+    weighted.index.name = "risk class / bucket / name"
 
     return {
         "var": var_table,
@@ -168,4 +179,5 @@ def summary_tables(r: RiskRun) -> dict[str, pd.DataFrame]:
         "frtb_by_scenario": r.frtb_book.by_scenario,
         "frtb_by_class": r.frtb_book.by_class,
         "frtb_by_desk": frtb_desk,
+        "frtb_weighted_delta": weighted,
     }

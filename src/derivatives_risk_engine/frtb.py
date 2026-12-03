@@ -4,16 +4,24 @@ Risk classes: GIRR, CSR non-securitisation, equity, commodity and FX; delta,
 vega and curvature for each; three correlation scenarios. Parameters are
 transcribed in docs/mar21-parameters.md with paragraph references.
 
-Choices the text leaves open, made explicitly here:
-* TTF and JKM default to one commodity at two delivery locations
-  (rho_basis 99.9%); `gas_hubs_distinct=True` uses the bucket-6 rho_cty (65%).
-* Curvature is computed for instruments with optionality (MAR21.2(1)-(3)).
-* The optional sqrt(2) GIRR / FX risk-weight reductions (MAR21.44, 21.88) and
-  the 1.5 FX curvature scalar (MAR21.98) are not applied.
-* Curvature scenario correlations adjust the squared delta correlation.
+The result is the SBM charge only. Standardised-approach capital also needs
+the default risk charge (MAR22) and the residual risk add-on (MAR23), which
+are out of scope, as are CSR securitisation, equity repo, inflation and
+cross-currency basis.
 
-Out of scope: CSR securitisation, equity repo, inflation and cross-currency
-basis, the default risk charge (MAR22) and the residual risk add-on (MAR23).
+Choices made explicitly here:
+* TTF and JKM are distinct commodities by default (MAR21.83: two contracts
+  are distinct when they differ in the underlying to be delivered, as WTI and
+  Brent do), so they correlate at the bucket-6 rho_cty of 65%.
+  `gas_hubs_distinct=False` treats them as one commodity at two delivery
+  locations (rho_basis 99.9%) and is kept as a sensitivity.
+* Curvature is computed for instruments with optionality (MAR21.2(1)-(3)).
+* The optional sqrt(2) GIRR / FX risk-weight reductions (MAR21.44, 21.88) are
+  not applied.
+* The 1.5 FX curvature scalar (MAR21.98) is for options that do not reference
+  the reporting currency, so it does not apply to EURUSD in a USD book.
+* In the correlation scenarios, curvature uses the squared delta correlation
+  with the scenario adjustment applied to the squared value (MAR21.101).
 """
 
 from __future__ import annotations
@@ -327,7 +335,7 @@ def delta_weighted_sensitivities(sens: pd.DataFrame) -> pd.DataFrame:
 
 
 def vega_weighted_sensitivities(
-    sens: pd.DataFrame, gas_hubs_distinct: bool = False
+    sens: pd.DataFrame, gas_hubs_distinct: bool = True
 ) -> pd.DataFrame:
     rows = []
     for r in sens[sens.kind == "vol"].itertuples():
@@ -485,7 +493,7 @@ def sbm(
     delta_ws: pd.DataFrame,
     vega_ws: pd.DataFrame,
     cvr: pd.DataFrame,
-    gas_hubs_distinct: bool = False,
+    gas_hubs_distinct: bool = True,
 ) -> SbmResult:
     rows = []
     for sc in SCENARIOS:
@@ -538,7 +546,7 @@ def run_sbm(
     trades: list[Trade],
     mkt: Market,
     sens: pd.DataFrame,
-    gas_hubs_distinct: bool = False,
+    gas_hubs_distinct: bool = True,
 ) -> SbmResult:
     ids = {t.trade_id for t in trades}
     s = sens[sens.trade_id.isin(ids)]

@@ -5,7 +5,7 @@ Every name, size and price is invented.
 COMMODITIES  an LNG importer-style book: Brent-indexed supply contracts resold
              at JKM / TTF, structures sold to downstream buyers (zero-cost
              collar, capped swap, fixed swap) and partial bank hedges
-EQUITY       SPX 3m puts paid for by selling 1y calls (zero premium, net short
+EQUITY       SPX 3m puts paid for by selling 1y calls (zero premium, net long
              vega), a Euro Stoxx put (EUR, so it carries FX), a single-stock
              down-and-out call, and forwards sized to hedge SPX and NWT delta
 RATES        a PV01-neutral USD 2s10s steepener, a payer swaption, a EUR receiver

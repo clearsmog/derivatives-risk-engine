@@ -1,12 +1,12 @@
 <h1 align="center">derivatives-risk-engine</h1>
 
 <p align="center">
-  Price a 27-trade book, revalue it over 500 days, and report VaR, P&amp;L attribution and FRTB capital.
+  Price a 27-trade book, revalue it over 500 days, and report VaR, P&amp;L attribution and the FRTB SBM charge.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
-  <img src="https://img.shields.io/badge/tests-60-059669?style=flat-square" alt="60 tests">
+  <img src="https://img.shields.io/badge/tests-61-059669?style=flat-square" alt="61 tests">
   <img src="https://img.shields.io/badge/FRTB-MAR21%20%C2%B7%20MAR32-2563eb?style=flat-square" alt="FRTB MAR21 and MAR32">
   <img src="https://img.shields.io/badge/cubes-Atoti-1f2937?style=flat-square" alt="Atoti">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT license"></a>
@@ -17,16 +17,22 @@
   <img src="docs/images/pnl-distribution-light.png" alt="Histogram of firm daily P&L over 500 synthetic days with VaR 99% at 55.0m and ES 97.5% at 57.0m" width="100%">
 </picture>
 
-| 27 trades, 5 desks | Firm VaR 99% | Sum of desk VaRs | FRTB SA capital | PLA test |
+| 27 trades, 5 desks | Firm VaR 99% | Sum of desk VaRs | FRTB SBM charge | PLA test |
 |:-:|:-:|:-:|:-:|:-:|
-| commodities, equity, rates, FX, credit | **55.0m** | 91.3m | **1,066m** | rates desk fails both proxy models |
+| commodities, equity, rates, FX, credit | **55.0m** | 91.3m | **1,038m** | rates desk fails both proxy models |
 
 A daily market-risk batch for a multi-asset derivatives book: pricing, Greeks,
 historical VaR and ES by full revaluation, stress tests, P&L explain, the FRTB
-P&L attribution test, and FRTB standardised-approach capital across GIRR,
-credit spread, equity, FX and commodity risk. Results load into two
+P&L attribution test, and the FRTB sensitivities-based method (SBM) charge
+across GIRR, credit spread, equity, FX and commodity risk. Results load into two
 [Atoti](https://www.atoti.io) cubes: one for VaR and stress by desk, book,
 counterparty or asset class, one for sensitivities by risk factor and tenor.
+
+The SBM charge is standardised-approach capital without the default risk
+charge (DRC) and the residual risk add-on (RRAO); neither is computed here.
+The DRC would be material for this book: the credit desk has sold 2.5bn of
+index protection, bought single-name protection of matching CS01 and bought
+400m of high-yield protection.
 
 The book and the market history are synthetic. Every name, size and price is
 invented.
@@ -35,14 +41,14 @@ invented.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/pipeline.dark.png">
-  <img src="docs/diagrams/pipeline.light.png" alt="Pipeline: market, portfolio and scenarios feed pricing; pricing feeds sensitivities and full-revaluation P&L vectors; these feed VaR/ES, P&L explain and PLA, FRTB SA and two Atoti cubes" width="100%">
+  <img src="docs/diagrams/pipeline.light.png" alt="Pipeline: market, portfolio and scenarios feed pricing; pricing feeds sensitivities and full-revaluation P&L vectors; these feed VaR/ES, P&L explain and PLA, FRTB SBM and two Atoti cubes" width="100%">
 </picture>
 
 ## Quick start
 
 ```
 uv sync
-uv run pytest                              # 60 tests; without Atoti the cube test skips (59 run)
+uv run pytest                              # 61 tests; without Atoti the cube test skips (60 run)
 uv run python scripts/run_demo.py          # risk pack -> outputs/risk_pack.md
 uv sync --extra cube
 uv run --extra cube python -m derivatives_risk_engine.cube   # cubes + web UI
@@ -67,7 +73,7 @@ uv run --group docs python scripts/export_gallery.py         # README charts -> 
 | `pricing.py` | Black-76; arithmetic Asians by lognormal moment matching (checked against Monte Carlo); a down-and-out call by the reflection formula (checked against Monte Carlo with the Broadie-Glasserman-Kou shift); Bachelier swaptions; CDS on a hazard curve bootstrapped to reprice every quote |
 | `instruments/` | Commodity swaps, Asians and futures options; equity options, forwards and a barrier; FX forwards and Garman-Kohlhagen options; OIS swaps and swaptions; CDS. Each leg declares the risk-factor pillars it depends on |
 | `sensitivities.py` | Bump-and-reprice first and second derivatives per leg and pillar: cash delta and gamma, PV01, CS01, vega, volga, theta; plus the MAR21 FRTB sensitivities |
-| `scenarios.py` | A 500-day correlated multi-asset history (Student-t days, GARCH clustering, curve factors, a 60-day stress window) and six named stresses |
+| `scenarios.py` | A 500-day correlated multi-asset history (Student-t days, volatility clustering, curve factors, a 60-day stress window) and six named stresses |
 | `var.py` | Full-revaluation VaR 99% and ES 97.5%, and Greeks-based proxies to compare against |
 | `pnl_explain.py` | HPL against RTPL split into delta, gamma, vega, theta and unexplained; the MAR32 PLA test per desk against three risk models |
 | `frtb.py` | MAR21 sensitivities-based method for GIRR, CSR non-securitisation, equity, FX and commodity: delta, vega and curvature, three correlation scenarios, per desk and firm-wide. Parameters with paragraph references in [`docs/mar21-parameters.md`](docs/mar21-parameters.md) |
@@ -130,18 +136,18 @@ long-vega position gain 195m and the credit desk's net protection gains 112m.
 - The naive proxy fails the commodity desk on KS alone: it ranks days almost
   as well as the fitted model but copies front-month volatility onto back
   months that move less, so its P&L distribution is too wide.
-- The rates desk fails both proxies because it is a PV01-neutral steepener: a
-  one-factor model sees the level of the curve and the desk has no level
-  risk. In the synthetic history the slope factor pivots at 5y, which is also
+- The rates desk fails both proxies because its main position is a
+  PV01-neutral steepener: a one-factor model sees the level of the curve and
+  the steepener has no level risk. In the synthetic history the slope factor pivots at 5y, which is also
   the proxy's anchor pillar, so this failure is built in; it shows the
   mechanism rather than a finding about real markets.
 
-**FRTB SA capital.** 1,066m firm-wide, binding in the low correlation
-scenario.
+**FRTB SBM charge.** 1,038m firm-wide, binding in the low correlation
+scenario. This is SA capital excluding the DRC and RRAO.
 
 | Risk class | Delta | Vega | Curvature | Total |
 |---|--:|--:|--:|--:|
-| Commodity | 396.6m | 12.3m | 0 | 408.9m |
+| Commodity | 368.3m | 12.3m | 0 | 380.6m |
 | CSR non-sec | 321.8m | 0 | 0 | 321.8m |
 | GIRR | 133.6m | 31.8m | 0 | 165.5m |
 | FX | 95.2m | 10.8m | 25.8m | 131.9m |
@@ -149,18 +155,23 @@ scenario.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/frtb-capital-dark.png">
-  <img src="docs/images/frtb-capital-light.png" alt="FRTB SA capital by risk class split into delta, vega and curvature" width="100%">
+  <img src="docs/images/frtb-capital-light.png" alt="FRTB SBM charge by risk class split into delta, vega and curvature" width="100%">
 </picture>
 
 - **Credit basis gets little relief.** The ACME vs CDX position is
-  CS01-neutral, but the single name (bucket 4) and the index (bucket 17) only
-  offset at the 45% cross-bucket correlation, so the charge is close to the
-  gross position.
+  CS01-neutral, but it is only half-hedged after risk weights: the single
+  name (bucket 4) carries 3.0% and the index (bucket 17) 1.5%, so the
+  weighted sensitivities are 336.7m against -168.4m. The two buckets then
+  offset at the 45% cross-bucket correlation, which removes most of the
+  index leg's benefit. With ZETA (59.5m weighted) the credit spread charge is
+  321.8m, close to the ACME leg on its own.
 - **FX curvature** (25.8m) comes from the short ATM EUR call.
-- **TTF and JKM** are treated as one commodity at two delivery locations by
-  default; as distinct commodities the firm figure is 1,038m.
+- **TTF and JKM** are distinct commodities (MAR21.83) and correlate at the
+  bucket-6 65%. Treated as one commodity at two delivery locations (99.9%),
+  the firm figure is 1,066m: the book is long both hubs, so a higher
+  correlation gives less diversification.
 - **Scale.** Risk weights are calibrated to stressed ES over liquidity
-  horizons of 10 to 120 days, not to a daily move, so SA capital sitting well
+  horizons of 10 to 120 days, not to a daily move, so an SBM charge well
   above 1-day ES is expected.
 
 ## Conventions and choices worth knowing
@@ -187,8 +198,15 @@ scenario.
   bucket takes the full 45% sector gamma.
 - **VaR quantile.** The loss at rank `floor((n - 1) * 1%)` in ascending order
   (numpy `lower`, Atoti `mode="inc", interpolation="lower"`). ES averages the
-  worst `floor(n * 2.5%)` days, so ES 97.5% can come out below VaR 99% for a
-  desk with a short, sharp tail.
+  worst `floor(n * 2.5%)` days. The two are different estimators: on 500 days
+  VaR 99% is the 5th-worst loss and ES 97.5% is the mean of the 12 worst, so
+  ES comes out below VaR when losses fall away quickly after the 5th, as
+  they do for the credit desk.
+- **Theta** is the change in value over one business day with the market
+  unchanged. Swaps include the overnight accrual. CDS theta is clean: the
+  premium accrued over the day is excluded, so it shows pull-to-par and
+  roll-down but not carry. HPL and RTPL both use it, so the PLA test is
+  unaffected.
 - **P&L explain does not age the book** along the test path: each day's move
   is applied to today's positions.
 

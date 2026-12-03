@@ -277,7 +277,7 @@ def frtb_capital(by_class: pd.DataFrame, total: float, t: dict):
     ax.set_yticks(y, [names.get(i, i) for i in d.index])
     ax.set_xlim(0, d["total"].max() * 1.15)
     ax.set_xlabel("USD m")
-    ax.set_title(f"FRTB standardised capital by risk class (firm {total / M:,.0f}m)")
+    ax.set_title(f"FRTB SBM charge by risk class (firm {total / M:,.0f}m, excl. DRC and RRAO)")
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", ncols=3)
     return fig

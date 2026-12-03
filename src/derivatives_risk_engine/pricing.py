@@ -1,7 +1,9 @@
-"""Closed-form and Monte Carlo pricers for commodity futures options.
+"""Closed-form pricers and their Monte Carlo checks.
 
-Everything prices off forwards (Black-76), which is how listed Brent, TTF and
-JKM options are quoted. Rates are a flat continuously compounded discount rate.
+Black-76 on a forward (commodity futures options, and equity and FX options
+through their forwards), moment-matched arithmetic Asians, Bachelier
+swaptions, a down-and-out call, and CDS legs on a bootstrapped hazard curve.
+Callers pass forwards and discount factors; the curves live in market.py.
 """
 
 from __future__ import annotations

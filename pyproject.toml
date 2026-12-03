@@ -1,7 +1,7 @@
 [project]
 name = "derivatives-risk-engine"
 version = "0.1.0"
-description = "Multi-asset derivatives risk engine: pricing, Greeks, VaR/ES, P&L explain, FRTB PLA and SA capital, with Atoti cubes"
+description = "Multi-asset derivatives risk engine: pricing, Greeks, VaR/ES, P&L explain, the FRTB PLA test and SBM charge, with Atoti cubes"
 readme = "README.md"
 authors = [
     { name = "clearsmog", email = "52665078+clearsmog@users.noreply.github.com" }

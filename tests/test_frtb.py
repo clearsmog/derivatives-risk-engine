@@ -7,7 +7,13 @@ import pandas as pd
 import pytest
 
 from derivatives_risk_engine import frtb
-from derivatives_risk_engine.instruments import SwapLeg, SwaptionLeg, Trade, asian_strip
+from derivatives_risk_engine.instruments import (
+    SwapLeg,
+    SwaptionLeg,
+    Trade,
+    asian_strip,
+    swap,
+)
 from derivatives_risk_engine.market import sample_market
 from derivatives_risk_engine.sensitivities import sensitivities
 
@@ -101,6 +107,20 @@ def test_ttf_jkm_distinct_vs_one_commodity():
     assert delta_charge("CMDTY", rows, distinct=False) == pytest.approx(
         np.sqrt(2 * 45.0**2 * (1 - 0.999))
     )
+
+
+def test_ttf_and_jkm_are_distinct_commodities_by_default():
+    # MAR21.83: long TTF against short JKM offsets at rho_cty, not rho_basis.
+    mkt = sample_market()
+    months = range(1, 13)
+    legs = tuple(swap("TTF", months, 1e6, 11.0, 1) + swap("JKM", months, 1e6, 12.0, -1))
+    book = [Trade("G", "gas spread", "D", "B", "C", "bank", "CMDTY", legs)]
+    _, sens = sensitivities(book, mkt)
+    default = frtb.run_sbm(book, mkt, sens).capital
+    assert default == pytest.approx(
+        frtb.run_sbm(book, mkt, sens, gas_hubs_distinct=True).capital
+    )
+    assert default > 5 * frtb.run_sbm(book, mkt, sens, gas_hubs_distinct=False).capital
 
 
 def test_csr_name_tenor_and_cross_bucket():

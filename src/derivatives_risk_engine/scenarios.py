@@ -3,9 +3,11 @@
 The history is generated, not downloaded, so the repo runs offline and the
 numbers are reproducible. Eight correlated drivers (global equity, Brent,
 TTF, JKM, USD rates, EUR rates, credit, EURUSD) share one Student-t day scale
-and one GARCH(1,1) volatility path, and each factor loads on them:
+and one stochastic volatility multiplier, and each factor loads on them. The
+multiplier follows a GARCH(1,1)-shaped variance recursion driven by its own
+noise, so volatility clusters but does not react to the simulated returns:
 
-* fat tails and vol clustering   t(4) day scale, GARCH multiplier, a 60-day
+* fat tails and vol clustering   t(4) day scale, volatility multiplier, a 60-day
                                  stress window at 2.5x inside the sample
 * commodity curves               level (Samuelson decay), slope, curvature, and
                                  a winter-summer seasonal factor on gas
@@ -67,6 +69,7 @@ class ScenarioSet:
 
 
 def _garch_multiplier(n: int, rng: np.random.Generator) -> np.ndarray:
+    # GARCH(1,1) recursion on an independent noise series, not on the returns.
     omega, alpha, beta = 0.05, 0.08, 0.87  # long-run variance 1.0
     var = np.empty(n)
     var[0] = 1.0

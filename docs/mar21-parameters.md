@@ -14,8 +14,8 @@ choice made here is stated.
   low = max(2 rho - 100%, 75% rho). Capital is the maximum of the three totals.
 - Curvature (MAR21.5): CVR_k^± = -sum_i [V_i(x^{±RW}) - V_i(x) ∓ RW * s_ik];
   Kb = max(Kb^+, Kb^-) with psi = 0 when both CVRs are negative; correlations
-  are the squared delta ones (MAR21.100-101). Here the scenario adjustment is
-  applied to the squared value.
+  are the squared delta ones (MAR21.100-101), and the scenario adjustment is
+  applied to the squared value (MAR21.101).
 
 ## Sensitivity definitions (MAR21.19-25)
 
@@ -91,12 +91,22 @@ rho_tenor 99%, rho_basis 99.9%, gamma 20% (0% with bucket 11). Tenors
 {0, 0.25, 0.5, 1, 2, 3, 5, 10, 15, 20, 30}. Vega RW 100% (LH 120). Curvature:
 parallel shift of the whole curve by the bucket RW.
 
+MAR21.83: two commodities are distinct "if in the market two contracts are
+considered distinct when the only difference between each other is the
+underlying commodity to be delivered", with WTI and Brent as the example. TTF
+(pipeline gas at a Dutch hub) and JKM (LNG delivered to north-east Asia) are
+therefore distinct by default and correlate at the bucket-6 rho_cty of 65%.
+`gas_hubs_distinct=False` treats them as one commodity at two delivery
+locations (rho_basis 99.9%).
+
 ## FX (MAR21.14, 21.86-89)
 
 - Bucket = each currency against the reporting currency (USD here).
 - RW 15%; the optional sqrt(2) reduction for specified pairs (MAR21.88) is not
   applied. Across buckets: gamma = 60%.
-- Vega RW: LH 40, 100%. Curvature RW 15%; the optional 1.5 scalar is not applied.
+- Vega RW: LH 40, 100%. Curvature RW 15%. The 1.5 scalar of MAR21.98 is for
+  options that do not reference the reporting currency, so it does not apply
+  to EURUSD here.
 
 ## MAR32.42 (PLA test)
 
