@@ -235,14 +235,14 @@ scenario. This is SA capital excluding the DRC and RRAO.
   Economics* 3(1-2), 167-179. [doi:10.1016/0304-405X(76)90024-6](https://doi.org/10.1016/0304-405X(76)90024-6)
 - Levy, E. (1992). Pricing European average rate currency options. *Journal of
   International Money and Finance* 11(5), 474-491. [doi:10.1016/0261-5606(92)90013-N](https://doi.org/10.1016/0261-5606(92)90013-N)
-- Reiner, E. and Rubinstein, M. (1991). Breaking down the barriers. *Risk* 4(8).
-  `[unverified]`: no Crossref record.
+- Reiner, E. and Rubinstein, M. (1991). Breaking down the barriers. *Risk*,
+  September 1991. No DOI; listed in [Rubinstein's vita](https://web.archive.org/web/20010304140048/http://in-the-money.com/pages/vita.htm).
 - Broadie, M., Glasserman, P. and Kou, S. (1997). A continuity correction for
   discrete barrier options. *Mathematical Finance* 7(4), 325-349. [doi:10.1111/1467-9965.00035](https://doi.org/10.1111/1467-9965.00035)
 - Garman, M. B. and Kohlhagen, S. W. (1983). Foreign currency option values.
   *Journal of International Money and Finance* 2(3), 231-237. [doi:10.1016/S0261-5606(83)80001-1](https://doi.org/10.1016/S0261-5606(83)80001-1)
 - Bachelier, L. (1900). Théorie de la spéculation. *Annales scientifiques de
   l'École normale supérieure* 17, 21-86. [doi:10.24033/asens.476](https://doi.org/10.24033/asens.476)
-- O'Kane, D. and Turnbull, S. (2003). Valuation of credit default swaps.
-  Lehman Brothers Fixed Income Quantitative Credit Research. `[unverified]`:
-  a bank research note with no Crossref record.
+- O'Kane, D. and Turnbull, S. M. (2003). Valuation of credit default swaps.
+  *Quantitative Credit Research Quarterly* (April 2003), Lehman Brothers, 28-44.
+  No DOI; listed in [Turnbull's CV](https://www.bauer.uh.edu/sturnbull/documents/CV-SMTurnbull-Aug_05_2018.pdf).
