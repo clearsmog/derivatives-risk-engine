@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12+">
-  <img src="https://img.shields.io/badge/tests-61-059669?style=flat-square" alt="61 tests">
+  <a href="https://github.com/clearsmog/derivatives-risk-engine/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/clearsmog/derivatives-risk-engine/tests.yml?branch=main&style=flat-square&label=tests" alt="tests workflow status"></a>
   <img src="https://img.shields.io/badge/FRTB-MAR21%20%C2%B7%20MAR32-2563eb?style=flat-square" alt="FRTB MAR21 and MAR32">
   <img src="https://img.shields.io/badge/cubes-Atoti-1f2937?style=flat-square" alt="Atoti">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64748b?style=flat-square" alt="MIT license"></a>
@@ -231,12 +231,18 @@ scenario. This is SA capital excluding the DRC and RRAO.
 
 - BCBS Basel Framework: MAR21 (sensitivities-based method, version in force
   from 1 Jan 2023) and MAR32 (backtesting and P&L attribution).
-- Black, F. (1976). The pricing of commodity contracts. *JFE* 3.
-- Levy, E. (1992). Pricing European average rate currency options. *JIMF* 11(5).
+- Black, F. (1976). The pricing of commodity contracts. *Journal of Financial
+  Economics* 3(1-2), 167-179. [doi:10.1016/0304-405X(76)90024-6](https://doi.org/10.1016/0304-405X(76)90024-6)
+- Levy, E. (1992). Pricing European average rate currency options. *Journal of
+  International Money and Finance* 11(5), 474-491. [doi:10.1016/0261-5606(92)90013-N](https://doi.org/10.1016/0261-5606(92)90013-N)
 - Reiner, E. and Rubinstein, M. (1991). Breaking down the barriers. *Risk* 4(8).
+  `[unverified]`: no Crossref record.
 - Broadie, M., Glasserman, P. and Kou, S. (1997). A continuity correction for
-  discrete barrier options. *Mathematical Finance* 7(4).
-- Garman, M. and Kohlhagen, S. (1983). Foreign currency option values. *JIMF* 2(3).
-- Bachelier, L. (1900). Théorie de la spéculation.
+  discrete barrier options. *Mathematical Finance* 7(4), 325-349. [doi:10.1111/1467-9965.00035](https://doi.org/10.1111/1467-9965.00035)
+- Garman, M. B. and Kohlhagen, S. W. (1983). Foreign currency option values.
+  *Journal of International Money and Finance* 2(3), 231-237. [doi:10.1016/S0261-5606(83)80001-1](https://doi.org/10.1016/S0261-5606(83)80001-1)
+- Bachelier, L. (1900). Théorie de la spéculation. *Annales scientifiques de
+  l'École normale supérieure* 17, 21-86. [doi:10.24033/asens.476](https://doi.org/10.24033/asens.476)
 - O'Kane, D. and Turnbull, S. (2003). Valuation of credit default swaps.
-  Lehman Brothers Fixed Income Quantitative Credit Research.
+  Lehman Brothers Fixed Income Quantitative Credit Research. `[unverified]`:
+  a bank research note with no Crossref record.
