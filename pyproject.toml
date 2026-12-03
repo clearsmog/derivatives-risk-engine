@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 cube = [
-    "atoti>=6.2.1",
+    "atoti>=6.2.4",
 ]
 
 [build-system]

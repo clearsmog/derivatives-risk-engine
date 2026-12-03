@@ -34,7 +34,7 @@ wheels = [
 
 [[package]]
 name = "atoti"
-version = "6.2.1"
+version = "6.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "atoti-client" },
@@ -42,18 +42,16 @@ dependencies = [
     { name = "jdk4py" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/4c/85fb53bfb4b47439dcd6f527fe41f921dc4f627922d3f1b288a727367717/atoti-6.2.1-py3-none-any.whl", hash = "sha256:5287947674d32b7f837e770d0a2062eb39d361a890db9f61c17bc5f11b154d61", size = 2277, upload-time = "2026-09-03T14:01:02.298Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/67/b88dc23bab73ac93984d8e30044c9ca156a2f47fb77ef25ee78690494112/atoti-6.2.4-py3-none-any.whl", hash = "sha256:0657c5788fb7096fa42316a4f58aae326c07240000bbffda4e7073a0c87455c4", size = 2285, upload-time = "2026-11-30T15:03:23.741Z" },
 ]
 
 [[package]]
 name = "atoti-client"
-version = "6.2.1"
+version = "6.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "atoti-core" },
-    { name = "graphql-core" },
     { name = "httpx2" },
-    { name = "numpy" },
     { name = "opentelemetry-api" },
     { name = "pandas" },
     { name = "py4j" },
@@ -62,26 +60,26 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/08/88/43cfa25da22a70c515327093c7fa127ec658bb3a2059f9a68d9c3032cef2/atoti_client-6.2.1-py3-none-any.whl", hash = "sha256:ebbc2cdf7a476f6a11dc592d0e392f92bf60f087341c0757d42591b2e96539a4", size = 18002559, upload-time = "2026-09-03T14:01:47.512Z" },
+    { url = "https://files.pythonhosted.org/packages/89/3f/14f38ee5a240eeb96e7884a6f4d47c1b613065d25bb6054b3fa9c8f4cbd9/atoti_client-6.2.4-py3-none-any.whl", hash = "sha256:7a69a65872cd39817e919f20479eef18424d556a6df04ecee903d7d7c49fcd1c", size = 22423343, upload-time = "2026-11-30T15:02:54.421Z" },
 ]
 
 [[package]]
 name = "atoti-core"
-version = "6.2.1"
+version = "6.2.4"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/59/e1/2703ed941769eb191d7910f80b28f5d912c6b199c0306e6c18c3481c578e/atoti_core-6.2.1-py3-none-any.whl", hash = "sha256:380d6976a0447c55dabdf821792901b34d961f90396dfbf2d7ff6f2a7467abb3", size = 6080, upload-time = "2026-09-03T14:01:43.936Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/f1/1a55aa7da762c02280c6d4e96f288aafd764510589199015db7f390f0942/atoti_core-6.2.4-py3-none-any.whl", hash = "sha256:192d1ac9574fe35450bcbc5421aa591d14c8c4075b4ac937f8617c387b095a25", size = 6393, upload-time = "2026-11-30T15:03:24.488Z" },
 ]
 
 [[package]]
 name = "atoti-server"
-version = "6.2.1"
+version = "6.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "atoti-core" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/34/fdc0bad1e81fe862aa30c0be9e51a3fadad4752757e4fbabaca85d2ef1e8/atoti_server-6.2.1-py3-none-any.whl", hash = "sha256:7d8f4cf97e280e6189b6ac4af4e45715801b7a4bfdfb3117436ee2bd650eea94", size = 145033931, upload-time = "2026-09-03T14:01:52.46Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/6e/4de0b2581a36cad83926bf74889e7b98957785f9199fe405f8f55edbbf0b/atoti_server-6.2.4-py3-none-any.whl", hash = "sha256:042ef089a97092755a0b2f5583a5c0ab6a929bd789328212238bc3893d0f3f29", size = 146471684, upload-time = "2026-11-30T15:02:40.969Z" },
 ]
 
 [[package]]
@@ -208,7 +206,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "atoti", marker = "extra == 'cube'", specifier = ">=6.2.1" },
+    { name = "atoti", marker = "extra == 'cube'", specifier = ">=6.2.4" },
     { name = "numpy", specifier = ">=2.1.0" },
     { name = "pandas", specifier = ">=2.2.3" },
     { name = "scipy", specifier = ">=1.14.1" },
@@ -284,15 +282,6 @@ wheels = [
 ]
 
 [[package]]
-name = "graphql-core"
-version = "3.2.12"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/11/7f/671c1046fe72ba5b62be2de3979ea9e61cb3dba8f1edfb880b811f8bdf8b/graphql_core-3.2.12.tar.gz", hash = "sha256:4579094d5fc8a1a59555a9b18e51b320779d9bbc63e2302c519af0c4919d9543", size = 531478, upload-time = "2026-08-27T20:25:48.607Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/4e/b6/304c572e79b9e82982dbd5091e26a89f5018e565868091d804c2142f6ba5/graphql_core-3.2.12-py3-none-any.whl", hash = "sha256:3d8f104532070485e13caa4092c1e71cda2ba6cffd96e98f285111ee10ed1e51", size = 216042, upload-time = "2026-08-27T20:25:47.234Z" },
-]
-
-[[package]]
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -360,14 +349,14 @@ wheels = [
 
 [[package]]
 name = "jdk4py"
-version = "25.0.2.1"
+version = "25.0.5.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/c3/3883815de1ecb3dca14f6ada6b38c6e9bb7fc7c3585b2b1924970d4d33fc/jdk4py-25.0.2.1-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:5df67e2f6a5277f39fb97584eb64ee8d7265770fd42425ec2f11fc4e72c82c6c", size = 31516775, upload-time = "2026-04-23T18:35:28.427Z" },
-    { url = "https://files.pythonhosted.org/packages/95/b8/398b8cff51b1109cdaa424dc4e62ef60acb89e5eb8041fb16a40bc005b49/jdk4py-25.0.2.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:eda21f14d7d56c7e1ee0f2beb55bfc19f311a8653bdb00217f0cc013c2f2c587", size = 30141372, upload-time = "2026-04-23T18:35:37.948Z" },
-    { url = "https://files.pythonhosted.org/packages/52/fe/e382f79e1fc1f7dfa04c4a7df765203f780590221c26ddff79a1e56aec76/jdk4py-25.0.2.1-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:b7246170d605dd7b65340994fedea2615737e63955f0b95389202e0ab4a166ac", size = 34514613, upload-time = "2026-04-23T18:35:31.382Z" },
-    { url = "https://files.pythonhosted.org/packages/02/5a/b572f441714a420d65805cbf8806d9b78a8ab70060ed251310661c0b934c/jdk4py-25.0.2.1-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:383d71d8639d072752d2eaafc84944e0d8de7f1c45d30c28f6dfef8a4a65543c", size = 35411575, upload-time = "2026-04-23T18:35:34.772Z" },
-    { url = "https://files.pythonhosted.org/packages/74/42/4517e3d5b75f52d330acb5816c387d28d58f1689e3ab91c48639fcde3483/jdk4py-25.0.2.1-py3-none-win_amd64.whl", hash = "sha256:5f0ad2e8f7ad3b40eef8af75062d830afd3feccca62fc03db611b2e9a5fa9824", size = 30982993, upload-time = "2026-04-23T18:35:40.652Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/d4/d997fc7a5d82878016d6fedae66e4cd9a7013f195ff92625ad719656c73d/jdk4py-25.0.5.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:13a20f55a743fc5cc211980915549f63c68830d188a16e79eb1e68eee107bca2", size = 30002896, upload-time = "2026-11-20T19:39:19.649Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/c1/0188ec35a603662272274da2644b3601c1c9aa5c266e18c5bccbdd25bf4f/jdk4py-25.0.5.1-py3-none-macosx_11_0_x86_64.whl", hash = "sha256:b128a1d959a8d0a5b24502d672655af0e80ebf57565c1c7786c5be2a675e5d72", size = 31359441, upload-time = "2026-11-20T19:39:22.981Z" },
+    { url = "https://files.pythonhosted.org/packages/21/63/b62fcdbc1a186330c45beb60ba0db4ec827a387eb850b0c42b90503938f9/jdk4py-25.0.5.1-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:c301be7519ab32b10b40fe8b541167dce2e3ea19d575af236d86932cdabf0d94", size = 34746808, upload-time = "2026-11-20T19:39:26.215Z" },
+    { url = "https://files.pythonhosted.org/packages/6b/7f/6647eb46d22167085af910f11776630f3027f67447104b857054bfb769b4/jdk4py-25.0.5.1-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:b989b35d24f704cb40b402a82003d131056bf2b9794c33acb84bf42b5ebffd34", size = 35695265, upload-time = "2026-11-20T19:39:29.363Z" },
+    { url = "https://files.pythonhosted.org/packages/ca/14/4baef08289d39b90bf31229b194b517c46e4b50dc5037ce54fa23db5fbb6/jdk4py-25.0.5.1-py3-none-win_amd64.whl", hash = "sha256:faeb2e188e003a67c0b91a17a00f95ae0cf0e2f0803892d1e44c410eca0a08db", size = 31117266, upload-time = "2026-11-20T19:39:32.084Z" },
 ]
 
 [[package]]
@@ -616,14 +605,14 @@ wheels = [
 
 [[package]]
 name = "opentelemetry-api"
-version = "1.44.0"
+version = "1.45.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ee/8b/aa9e2d8b8dfa7c946f7dec5d1f8f6ba8eca062f43509a06bdb5ce93d26c0/opentelemetry_api-1.44.0.tar.gz", hash = "sha256:67647e5e9566edcf421166fdf022b3537f818635daa852b289e34604dc6fb33a", size = 72406, upload-time = "2026-07-16T15:25:32.678Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz", hash = "sha256:3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5", size = 73279, upload-time = "2026-12-01T09:38:28.314Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/6f/a04e900f465ff3221ccc395522503e2d10e79fa21f2723c8e177aae1e0d1/opentelemetry_api-1.44.0-py3-none-any.whl", hash = "sha256:94b98c893a91b88657eaac1e3ba89618cdb85be6918196705354f34728b2cdef", size = 60018, upload-time = "2026-07-16T15:25:11.657Z" },
+    { url = "https://files.pythonhosted.org/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl", hash = "sha256:7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf", size = 60336, upload-time = "2026-12-01T09:38:07.013Z" },
 ]
 
 [[package]]
